@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Newcastle Odyssey — Ayush Nair</title>
+  <meta name="description" content="Android AR campus explorer built for a Newcastle MSc dissertation: GPS quests, Mapbox, Firebase progress, and AR photo capture." />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=an" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link href="assets/css/portfolio.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">AN</span>
+        Ayush Nair
+      </a>
+      <a class="btn btn-ghost btn-sm" href="index.html#projects">Back to projects</a>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="container">
+      <p class="case-kicker">MSc Computer Game Engineering · Newcastle University · CSC8599</p>
+      <h1>Newcastle Odyssey</h1>
+      <p class="case-lead">
+        A solo Android location-based explorer. Students sign in with a Newcastle email, walk to campus pins, and complete each place with an AR photo that updates badges and cloud progress.
+      </p>
+      <div class="case-meta">
+        <span>Role: Solo developer</span>
+        <span>Stack: Unity 6 · ARCore · Mapbox · Firebase</span>
+        <span>Platform: Android</span>
+      </div>
+      <div class="case-actions">
+        <a class="btn btn-primary" href="https://www.youtube.com/shorts/cj3_HjuiwzI" target="_blank" rel="noopener">Watch release film</a>
+        <a class="btn btn-ghost" href="https://github.com/ayushnair07/CSC8599-GameProject" target="_blank" rel="noopener">Source on GitHub</a>
+        <a class="btn btn-ghost" href="index.html#projects">All projects</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-body">
+    <div class="container">
+      <section class="case-section">
+        <h2>The brief</h2>
+        <p>
+          CSC8599 asked for a complete game or interactive application as the MSc dissertation. Newcastle Odyssey is a campus exploration loop for students arriving in the city: open the map, walk to a real place, then take a photo in AR before the quest counts.
+        </p>
+        <ul>
+          <li>Sign in with a <code>@newcastle.ac.uk</code> or <code>@ncl.ac.uk</code> account.</li>
+          <li>Browse 23 locations from King’s Gate through the Quayside and Ouseburn.</li>
+          <li>Start AR only after GPS says the player is inside the trigger radius.</li>
+          <li>Save the photo, then update progress and one of seven badges.</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>Play loop</h2>
+        <div class="case-grid is-phones">
+          <figure>
+            <img src="assets/img/project/odyssey-map.jpg" alt="Newcastle Odyssey campus map with quest pins and a player marker" />
+            <figcaption>Mapbox campus map with quest pins and a recenter control.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/project/odyssey-quest.jpg" alt="Quest popup for Tyne Bridge Viewpoint showing distance and a disabled Start AR button" />
+            <figcaption>Quest popup. Start AR stays locked until the player is close enough.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/project/odyssey-ar.jpg" alt="AR photo session with a Mixamo character placed on a night-time riverside path" />
+            <figcaption>AR photo session: place, rotate, scale, then capture.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/project/odyssey-profile.jpg" alt="Profile screen showing locations explored, photos taken, and badge collection" />
+            <figcaption>Profile stats and badge collection after a successful photo.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>What I built</h2>
+        <p>
+          The Android build is one Unity scene. Auth, home, map, and profile are UI panels. AR mode turns on the XR Origin and AR session. Content that should stay editable lives in ScriptableObjects: quest definitions, the AR model catalog, and the audio catalog.
+        </p>
+        <ul>
+          <li>Firebase email auth with domain checks, optional email verification, and a password reset path that does not reveal whether an account exists.</li>
+          <li>Mapbox map rendered into the existing UI through an off-screen camera and a RenderTexture, with pan, pinch zoom, pin select, and walking directions in Google Maps.</li>
+          <li>Haversine distance checks against each quest radius, usually about 40 to 45 metres.</li>
+          <li>AR Foundation photo mode with plane placement, one active model, gesture rotate and scale, and Native Gallery save.</li>
+          <li>Firebase Realtime Database progress under the signed-in user, plus a local cache for quicker reads.</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>Presence before AR</h2>
+        <p>
+          The point of the loop is physical presence. A quest at Newcastle Quayside first showed 156 m on the nearby list, so AR stayed unavailable. After walking closer, the same popup reported 11 m and Start AR unlocked. Quest completion also waits for a successful gallery save, so a failed photo does not award progress.
+        </p>
+        <div class="case-grid is-phones cols-2">
+          <figure>
+            <img src="assets/img/project/odyssey-list-far.jpg" alt="Nearby quests list showing Newcastle Quayside 156 metres away" />
+            <figcaption>Outside the trigger radius: Quayside at 156 m.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/project/odyssey-proximity.jpg" alt="Newcastle Quayside quest popup at 11 metres with Start AR enabled" />
+            <figcaption>Inside the radius: 11 m, and Start AR is available.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Device evaluation</h2>
+        <p>
+          I evaluated the shipping loop on a Motorola Edge 50 Fusion and a Samsung Galaxy S25 Ultra, using development builds for FPS notes and a GPS override when desk-testing proximity. After FrameRateBootstrap raised Android’s default 30 FPS target, menus and the map ran well above 100 FPS. The AR photo session stayed near 29 FPS on both phones once ARCore tracking and plane meshing were active.
+        </p>
+        <table class="case-table">
+          <thead>
+            <tr>
+              <th>Scene</th>
+              <th>Motorola Edge 50 Fusion</th>
+              <th>Samsung Galaxy S25 Ultra</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Home / menus</td>
+              <td>143.7 FPS</td>
+              <td>117.7 FPS</td>
+            </tr>
+            <tr>
+              <td>Interactive map</td>
+              <td>143.7 FPS</td>
+              <td>117.7 FPS</td>
+            </tr>
+            <tr>
+              <td>AR photo session</td>
+              <td>28.9 FPS</td>
+              <td>28.9 FPS</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="case-note">
+          These readings are snapshots from the development overlay, not a guarantee for every thermal state outdoors.
+        </p>
+      </section>
+
+      <section class="case-section">
+        <h2>Gameplay films</h2>
+        <div class="case-videos">
+          <div>
+            <p class="case-video-label">Release build</p>
+            <div class="case-video is-portrait" id="release-video">
+              <iframe
+                src="https://www.youtube.com/embed/cj3_HjuiwzI"
+                title="Newcastle Odyssey release build"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+          <div>
+            <p class="case-video-label">Development build · FPS and GPS tools</p>
+            <div class="case-video is-portrait" id="dev-video">
+              <iframe
+                src="https://www.youtube.com/embed/SnfKpHEeYtY"
+                title="Newcastle Odyssey development build"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+        <p class="case-note">
+          Source is public on GitHub. Mixamo characters are stand-ins because a usable Percy Lion mesh was not available. Microsoft university login was blocked during campus setup, so Firebase email auth is the shipping path.
+        </p>
+      </section>
+
+      <section class="case-section">
+        <h2>What I would tighten next</h2>
+        <ul>
+          <li>Measure GPS drift under different sky conditions instead of relying on building-scale spot checks.</li>
+          <li>Give slow Mapbox tile loads a clearer in-app state, so a blank map is not read as a crash.</li>
+          <li>Replace the Mixamo stand-ins with licensed campus art, and finish Microsoft single sign-on if the university setup becomes available.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Ayush Nair</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    if (location.protocol === "file:") {
+      const films = [
+        {
+          id: "release-video",
+          href: "https://www.youtube.com/shorts/cj3_HjuiwzI",
+          alt: "Newcastle Odyssey AR photo still",
+        },
+        {
+          id: "dev-video",
+          href: "https://www.youtube.com/shorts/SnfKpHEeYtY",
+          alt: "Newcastle Odyssey development overlay still",
+        },
+      ];
+      films.forEach((film) => {
+        const mount = document.getElementById(film.id);
+        if (!mount) return;
+        mount.innerHTML = `
+          <a class="case-video-fallback" href="${film.href}" target="_blank" rel="noopener">
+            <img src="assets/img/project/odyssey-ar.jpg" alt="${film.alt}" />
+            <span>Watch on YouTube</span>
+          </a>
+        `;
+      });
+    }
+  </script>
+</body>
+</html>

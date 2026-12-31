@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courier Game — Ayush Nair</title>
+  <meta name="description" content="C++ courier game built for Newcastle MSc coursework: goose AI, A* pathfinding, and local ENet multiplayer." />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=an" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link href="assets/css/portfolio.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">AN</span>
+        Ayush Nair
+      </a>
+      <a class="btn btn-ghost btn-sm" href="index.html#projects">Back to projects</a>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="container">
+      <p class="case-kicker">MSc Computer Game Engineering · Newcastle University</p>
+      <h1>Courier Game</h1>
+      <p class="case-lead">
+        A solo C++ delivery game built on Newcastle’s GameTech framework. The player collects packages, avoids goose agents, and can race a second local player to seven deliveries.
+      </p>
+      <div class="case-meta">
+        <span>Role: Solo programmer</span>
+        <span>Stack: C++20 · OpenGL · ENet</span>
+        <span>Focus: AI, pathfinding, networking</span>
+      </div>
+      <div class="case-actions">
+        <a class="btn btn-primary" href="https://youtu.be/j98on5IJmoI" target="_blank" rel="noopener">Watch gameplay</a>
+        <a class="btn btn-ghost" href="index.html#projects">All projects</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-body">
+    <div class="container">
+      <section class="case-section">
+        <h2>The brief</h2>
+        <p>
+          CSC8503 asked for a playable game on a provided C++ engine: physics, rendering, and networking stubs were the starting point. I owned the game layer — rules, AI, navigation, menus, and the local multiplayer loop.
+        </p>
+        <ul>
+          <li>Collect gold packages and deliver them to the green drop zone.</li>
+          <li>Win after 7 deliveries. Geese steal held packages if they catch the player.</li>
+          <li>Optional local race: first instance hosts, second instance joins.</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>What I built</h2>
+        <div class="case-grid">
+          <figure>
+            <img src="assets/img/project/courier-single.jpg" alt="Single-player Courier Game arena with packages, delivery zone, and goose patrol states" />
+            <figcaption>Single-player loop: pickup, delivery, score, and live goose state HUD.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/project/courier-multiplayer.jpg" alt="Local two-player Courier Game race with separate delivery counters" />
+            <figcaption>Local 2-player race. Each client tracks held packages and deliveries.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Goose AI and A*</h2>
+        <p>
+          Four geese share a navigation grid. Each agent runs a small state machine: Patrol, Chase, Attack, Return. Chase and return recompute A* paths around walls, obstacles, and the delivery zone. Debug lines draw the live path so I could inspect waypoints while tuning chase behaviour.
+        </p>
+        <ul>
+          <li>Patrol follows a short lane until the player enters a detection radius.</li>
+          <li>Chase refreshes the path on a timer and slows near the last waypoint.</li>
+          <li>Attack drops every held package, then the goose paths home and resumes patrol.</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>Local multiplayer</h2>
+        <p>
+          Multiplayer uses the module’s ENet client/server. Launching a second copy tries to connect to localhost; if nobody is hosting, that instance becomes the server. Packets cover player pose, package pickup, delivery counts, and the win event. This is a localhost race, with remote pose applied directly from incoming packets.
+        </p>
+      </section>
+
+      <section class="case-section">
+        <h2>Physics and collision</h2>
+        <p>
+          Movement is force-based on the physics objects: WASD acceleration, jump impulse, and a horizontal speed clamp. Coursework also included collision tests used by the physics step, including AABB, sphere, AABB–sphere, and capsule pairs, so the player collides with the arena walls and obstacles.
+        </p>
+      </section>
+
+      <section class="case-section">
+        <h2>Gameplay video</h2>
+        <div class="case-video" id="gameplay-video">
+          <iframe
+            src="https://www.youtube.com/embed/j98on5IJmoI"
+            title="Courier Game gameplay"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="case-note">
+          Built on Newcastle’s GameTech / NCL framework. Source stays private because this is assessed coursework. The video and write-up are the public proof.
+        </p>
+      </section>
+
+      <section class="case-section">
+        <h2>What I would tighten next</h2>
+        <ul>
+          <li>Strip leftover debug overlays from the shipping view.</li>
+          <li>Interpolate remote players from incoming pose packets.</li>
+          <li>Move goose AI out of the main game class so each system is easier to test.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Ayush Nair</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    if (location.protocol === "file:") {
+      const mount = document.getElementById("gameplay-video");
+      if (mount) {
+        mount.innerHTML = `
+          <a class="case-video-fallback" href="https://youtu.be/j98on5IJmoI" target="_blank" rel="noopener">
+            <img src="assets/img/project/courier-multiplayer.jpg" alt="Courier Game gameplay still" />
+            <span>Watch gameplay on YouTube</span>
+          </a>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

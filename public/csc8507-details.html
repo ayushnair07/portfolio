@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSC8507_08 Group Project — Ayush Nair</title>
+  <meta name="description" content="Newcastle MSc C++ group project. ImGui UI, 2-player multiplayer sync and leaderboard, level progress saves, and a Jenkins build pipeline." />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=an" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link href="assets/css/portfolio.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">AN</span>
+        Ayush Nair
+      </a>
+      <a class="btn btn-ghost btn-sm" href="index.html#projects">Back to projects</a>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="container">
+      <p class="case-kicker">MSc Computer Game Engineering · Newcastle University</p>
+      <h1>CSC8507_08 — Group Project</h1>
+      <p class="case-lead">
+        A group C++ platformer on Newcastle’s GameTech framework. The team shipped pull, push, lock-on, local and multiplayer levels, and keyboard plus PS5 play. I owned the ImGui UI, the multiplayer match loop, level progress saves, two levels, and the Jenkins build pipeline.
+      </p>
+      <div class="case-meta">
+        <span>Role: UI, multiplayer, progress, CI</span>
+        <span>Stack: C++20 · OpenGL · Jolt · ImGui · ENet</span>
+        <span>Build: Jenkins · Windows · PS5 pipeline</span>
+      </div>
+      <div class="case-actions">
+        <a class="btn btn-primary" href="https://youtu.be/cLN0JycUTwQ" target="_blank" rel="noopener">Watch demo</a>
+        <a class="btn btn-ghost" href="https://youtu.be/r1norN66Yl8" target="_blank" rel="noopener">Multiplayer video</a>
+        <a class="btn btn-ghost" href="index.html#projects">All projects</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-body">
+    <div class="container">
+      <section class="case-section">
+        <h2>The brief</h2>
+        <p>
+          CSC8507 was the planning module: the team submitted a Game Design Document for the game and recorded the tasks taken by each member. CSC8508 was the actual implementation on the provided C++ engine. The shared build is a third-person parkour game: menus, local levels, and an optional 2-player race. Teammates owned player mechanics, most level content, audio, animation, and DualSense input on PC. My work sat on the match flow, UI, persistence, and build side.
+        </p>
+        <ul>
+          <li>Local play: tutorial and mechanic levels with pull, push, and lock-on.</li>
+          <li>Multiplayer: two clients race a level; first to the goal wins.</li>
+          <li>The build window is titled CSC8503 Game technology.</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>Menus and in-game UI</h2>
+        <div class="case-grid">
+          <figure>
+            <img src="assets/img/project/guga-menu.jpg" alt="Main menu with Start Game, Controls, and Quit" />
+            <figcaption>Main menu: Start Game, Controls, and Quit.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/project/guga-controls.jpg" alt="Controls screen mapping keyboard and PS5 inputs" />
+            <figcaption>Controls screen with keyboard and PS5 mappings.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/project/guga-levelselect.jpg" alt="Level select with local mode and named levels" />
+            <figcaption>Level select. M toggles Local and Multiplayer.</figcaption>
+          </figure>
+        </div>
+        <p>
+          I integrated ImGui and built the menu stack: main menu, controls, in-game HUD, and pause. The HUD shows pull, push, lock-on, pause, and health. Level select lists the registered stages and switches between local and multiplayer. Other teammates later wired DualSense navigation into those screens and added the retry / next-level end flow.
+        </p>
+      </section>
+
+      <section class="case-section">
+        <h2>In-game</h2>
+        <div class="case-grid">
+          <figure>
+            <img src="assets/img/project/guga-ingame.jpg" alt="Parkour Basics HUD with pull, push, and lock-on hints plus health hearts" />
+            <figcaption>In-game HUD with control hints and health hearts.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/project/guga-lockon.jpg" alt="Lock-on toward a red interactable sphere on a floating platform" />
+            <figcaption>Lock-on toward a red interactable.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/project/guga-pull.jpg" alt="Player jumping while a pull tether connects toward a red sphere" />
+            <figcaption>Pull interaction during a jump between platforms.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Multiplayer</h2>
+        <p>
+          I built the 2-player match loop on the module’s client/server networking. One instance hosts, the other joins, and the match waits until both players are in. Packets keep player position and colour in sync. The goal trigger records finish times and opens a results screen with the leaderboard. Multiplayer also drops health loss, so a fall respawns without ending the race.
+        </p>
+        <ul>
+          <li>Waiting screen until the second player connects.</li>
+          <li>Position, player, and colour sync, plus capsule and black-screen fixes.</li>
+          <li>Goal trigger and end-of-match leaderboard.</li>
+        </ul>
+        <p class="case-video-label">Multiplayer demo</p>
+        <div class="case-video" id="multiplayer-video">
+          <iframe
+            src="https://www.youtube.com/embed/r1norN66Yl8"
+            title="CSC8507_08 multiplayer demo"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Progress, levels, and stability</h2>
+        <p>
+          I added level progress storage: each stage keeps a best score and best time in a local save file, then shows those records on later runs. I also built two levels, Zigzag and Push Basics, which later sat in both local and multiplayer lists.
+        </p>
+        <ul>
+          <li>Fixed a crash when returning to the main menu.</li>
+          <li>Fixed a stuck mouse pointer, with F2 to toggle capture.</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>Jenkins and PS5</h2>
+        <p>
+          I added a Jenkins pipeline that checks out the repo, configures CMake with Visual Studio 2022, and builds a Windows Release. Success and failure steps send mail with the job result. The wider team notification did not land, because the free mail path was blocked. A second Jenkinsfile covers the same Windows build plus a Prospero PS5 configure and build.
+        </p>
+        <p>
+          I also worked on porting the game to PS5. We got a build running on the kit, and that build did not match the PC version.
+        </p>
+      </section>
+
+      <section class="case-section">
+        <h2>Gameplay videos</h2>
+        <p class="case-video-label">Local demo</p>
+        <div class="case-video" id="gameplay-video">
+          <iframe
+            src="https://www.youtube.com/embed/cLN0JycUTwQ"
+            title="CSC8507_08 Group Project demo"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="case-note">
+          Built on Newcastle’s GameTech / NCL framework. Source stays private because this is assessed coursework. The videos and stills are the public proof.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Ayush Nair</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    if (location.protocol === "file:") {
+      const local = document.getElementById("gameplay-video");
+      if (local) {
+        local.innerHTML = `
+          <a class="case-video-fallback" href="https://youtu.be/cLN0JycUTwQ" target="_blank" rel="noopener">
+            <img src="assets/img/project/guga.jpg" alt="CSC8507_08 Group Project gameplay still" />
+            <span>Watch demo on YouTube</span>
+          </a>
+        `;
+      }
+      const multiplayer = document.getElementById("multiplayer-video");
+      if (multiplayer) {
+        multiplayer.innerHTML = `
+          <a class="case-video-fallback" href="https://youtu.be/r1norN66Yl8" target="_blank" rel="noopener">
+            <img src="assets/img/project/guga.jpg" alt="CSC8507_08 multiplayer still" />
+            <span>Watch multiplayer demo on YouTube</span>
+          </a>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

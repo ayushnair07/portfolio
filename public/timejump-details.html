@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TimeJump — Ayush Nair</title>
+  <meta name="description" content="OpenGL 3.3 terrain demo with a time-jump mechanic that swaps a lush world for a post-apocalyptic wasteland. Shadow mapping, env cubemap reflections, and a post-processing FX pipeline." />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=an" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link href="assets/css/portfolio.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">AN</span>
+        Ayush Nair
+      </a>
+      <a class="btn btn-ghost btn-sm" href="index.html#projects">Back to projects</a>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="container">
+      <p class="case-kicker">MSc Computer Game Engineering · Newcastle University</p>
+      <h1>TimeJump — Terrain Demo</h1>
+      <p class="case-lead">
+        A solo C++ / OpenGL 3.3 scene where a single keypress swaps a lush green landscape for a post-apocalyptic wasteland — terrain texture, trees, and skybox all swap mid-transition, wrapped in a full screen-space post-processing FX pipeline.
+      </p>
+      <div class="case-meta">
+        <span>Role: Solo programmer</span>
+        <span>Stack: C++ · OpenGL 3.3 · GLFW · GLM</span>
+        <span>Focus: Graphics pipeline, shaders, post-FX</span>
+      </div>
+      <div class="case-actions">
+        <a class="btn btn-primary" href="https://youtu.be/M0FrIo1Q33k" target="_blank" rel="noopener">Watch demo</a>
+        <a class="btn btn-ghost" href="https://github.com/ayushnair07/TimeJumpProject" target="_blank" rel="noopener">Source on GitHub</a>
+        <a class="btn btn-ghost" href="index.html#projects">All projects</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-body">
+    <div class="container">
+
+      <section class="case-section">
+        <h2>The brief</h2>
+        <p>
+          CSC8502 Advanced Graphics for Games asked for a rendered scene that demonstrated a range of graphics techniques. I built a terrain demo around a "time jump" concept: the camera flies over a world that the player can flip between two states in real time. The constraint was raw OpenGL — no Unity, no engine abstractions.
+        </p>
+        <ul>
+          <li>Press a key to trigger the time jump; the world transitions with screen-space FX.</li>
+          <li>Lush state: green terrain, live instanced trees, blue overcast sky, orbiting sun.</li>
+          <li>Dead state: sand terrain, bare instanced trees, grey stormy sky.</li>
+          <li>A reflective chrome sphere sits in the scene and mirrors the environment in real time.</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>What I built</h2>
+        <div class="case-grid">
+          <figure>
+            <img src="assets/img/project/timejump-t8.jpg" alt="Lush world — green terrain with shadow-mapped trees and the reflective chrome sphere" />
+            <figcaption>Lush world: grass terrain, shadow-mapped trees, and the env-cubemap sphere reflecting the landscape.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/project/timejump-t14.jpg" alt="Dead world — cracked sand terrain with post-processing chromatic aberration and dead trees" />
+            <figcaption>Dead world: cracked sand terrain, bare trees, and the post-FX pipeline (chromatic aberration, desaturation, sepia).</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li>
+            <strong>Time-jump mechanic</strong> — a <code>jumpAnim</code> lerp drives a 0→1 progress value. At the 0.5 midpoint the terrain texture, skybox cubemap, and tree meshes swap atomically; the post-processing shader reads the same value to peak its FX exactly at mid-jump.
+          </li>
+          <li>
+            <strong>Post-processing pipeline</strong> — the full scene renders into an offscreen FBO. A screen-quad pass in <code>post.fs</code> applies: chromatic aberration, radial warp, radial motion blur, desaturation, sepia tone, a white flash at peak, vignette, and film grain — all driven by a single <code>uJump</code> uniform.
+          </li>
+          <li>
+            <strong>Shadow mapping</strong> — a 2048×2048 depth map rendered from an orthographic sun projection. PCF (3×3) softens shadow edges on terrain and trees. Polygon offset removes surface acne.
+          </li>
+          <li>
+            <strong>Dynamic environment cubemap</strong> — a 128×128 cubemap is re-rendered from the chrome ball's centre every 8 frames (and immediately on a jump). The reflective sphere shader samples this for mirror-accurate environment reflections.
+          </li>
+          <li>
+            <strong>Instanced tree rendering</strong> — <code>TreeInstancer</code> builds per-instance transform matrices and issues one <code>glDrawElementsInstanced</code> call for all trees, switching between the live-tree and dead-tree mesh on jump.
+          </li>
+          <li>
+            <strong>Day/night cycle</strong> — the sun orbits on a 180-second period. <code>dayFactor</code> drives sun colour, ambient strength, and PCF shadow intensity so the scene darkens naturally at night.
+          </li>
+          <li>
+            <strong>Spotlight (flashlight)</strong> — a camera-attached spotlight implemented in terrain and tree fragment shaders using a Blinn-Phong spot contribution with configurable cone angles.
+          </li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>Gameplay video</h2>
+        <div class="case-video" id="gameplay-video">
+          <iframe
+            src="https://www.youtube.com/embed/M0FrIo1Q33k"
+            title="TimeJump terrain demo — time jump transition, shadow mapping, and env cubemap reflections"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="case-note">
+          Recorded from <code>OpenGLSample.exe</code> at 1280×720. Source is on GitHub — this is coursework but not restricted.
+        </p>
+      </section>
+
+      <section class="case-section">
+        <h2>Shader pipeline overview</h2>
+        <p>
+          The render loop runs five passes each frame:
+        </p>
+        <ol>
+          <li><strong>Shadow pass</strong> — depth-only render from the sun's ortho projection into a 2048×2048 depth map.</li>
+          <li><strong>Env cubemap pass</strong> — 6-face scene render from the chrome ball centre into a 128×128 cubemap (every 8 frames or on jump).</li>
+          <li><strong>Main scene pass</strong> — terrain, instanced trees, skybox, and reflective sphere rendered to the offscreen FBO. Terrain and tree shaders read the depth map (PCF shadow) and spot-light uniform.</li>
+          <li><strong>Reflective sphere pass</strong> — sphere fragment shader samples the env cubemap with the reflected view direction.</li>
+          <li><strong>Post-processing pass</strong> — full-screen quad, <code>post.fs</code> samples the FBO colour texture and applies all screen-space effects using <code>uJump</code>.</li>
+        </ol>
+      </section>
+
+      <section class="case-section">
+        <h2>What I would tighten next</h2>
+        <ul>
+          <li>Render the env cubemap asynchronously into a PBO so the 6-face render doesn't spike the main thread.</li>
+          <li>Add a heightmap-based terrain generator instead of a flat quad, to give the shadow pass more interesting geometry to work with.</li>
+          <li>Expose the post-FX curve to a small ImGui panel for in-editor tuning without recompiling shaders.</li>
+          <li>Replace PCF with PCSS for contact-hardening shadows under the trees.</li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Ayush Nair</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    if (location.protocol === "file:") {
+      const mount = document.getElementById("gameplay-video");
+      if (mount) {
+        mount.innerHTML = `
+          <a class="case-video-fallback" href="https://youtu.be/M0FrIo1Q33k" target="_blank" rel="noopener">
+            <img src="assets/img/project/timejump.jpg" alt="TimeJump terrain demo" />
+            <span>Watch demo on YouTube</span>
+          </a>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
