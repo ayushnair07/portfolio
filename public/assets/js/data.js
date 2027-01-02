@@ -94,7 +94,7 @@ window.PORTFOLIO = {
       category: "MSc · C++ Group Project",
       stack: "C++20 · OpenGL · Jolt · ImGui · ENet · Jenkins",
       summary:
-        "Newcastle MSc group project. I built the ImGui menus and in-game HUD, the 2-player sync and leaderboard, level progress saves, two levels, and the Jenkins Windows/PS5 build pipeline.",
+        "Newcastle MSc group project. I built the ImGui menus and in-game HUD, the 2-player sync and leaderboard, level progress saves, two levels, and the Jenkins Windows build pipeline.",
       image: "assets/img/project/guga.jpg",
       links: {
         details: "csc8507-details.html",

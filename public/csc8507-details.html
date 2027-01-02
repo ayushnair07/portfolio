@@ -33,7 +33,7 @@
       <div class="case-meta">
         <span>Role: UI, multiplayer, progress, CI</span>
         <span>Stack: C++20 · OpenGL · Jolt · ImGui · ENet</span>
-        <span>Build: Jenkins · Windows · PS5 pipeline</span>
+        <span>Build: Jenkins · Windows</span>
       </div>
       <div class="case-actions">
         <a class="btn btn-primary" href="https://youtu.be/cLN0JycUTwQ" target="_blank" rel="noopener">Watch demo</a>
@@ -65,8 +65,8 @@
             <figcaption>Main menu: Start Game, Controls, and Quit.</figcaption>
           </figure>
           <figure>
-            <img src="assets/img/project/guga-controls.jpg" alt="Controls screen mapping keyboard and PS5 inputs" />
-            <figcaption>Controls screen with keyboard and PS5 mappings.</figcaption>
+            <img src="assets/img/project/guga-controls.jpg" alt="Controls screen mapping keyboard and controller inputs" />
+            <figcaption>Controls screen with keyboard and controller mappings.</figcaption>
           </figure>
           <figure>
             <img src="assets/img/project/guga-levelselect.jpg" alt="Level select with local mode and named levels" />
@@ -130,12 +130,9 @@
       </section>
 
       <section class="case-section">
-        <h2>Build pipeline and PS5</h2>
+        <h2>Build pipeline</h2>
         <p>
-          I added a Jenkins pipeline that checks out the repo, configures CMake with Visual Studio 2022, and builds a Windows Release. Success and failure steps send mail with the job result. The wider team notification did not land, because the free mail path was blocked. A second Jenkinsfile covers the same Windows build plus a PS5 configure and build.
-        </p>
-        <p>
-          I also worked on porting the game to PS5. We got a build running on the kit.
+          I added a Jenkins pipeline that checks out the repo, configures CMake with Visual Studio 2022, and builds a Windows Release. Success and failure steps send mail with the job result. The wider team notification did not land, because the free mail path was blocked.
         </p>
       </section>
 
