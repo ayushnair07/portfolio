@@ -2,9 +2,10 @@ window.PORTFOLIO = {
   profile: {
     name: "Ayush Nair",
     initials: "AN",
-    role: "Game Programmer · C++ & Unity · Build Systems",
+    role: "Unity Gameplay Programmer · C# & C++",
     bio:
-      "I ship games in Unity and write C++, with 2+ years delivering mobile and VR titles. Debugging is my superpower — rooted in an ethical-hacking background — and I’m drawn to build engineering: CI pipelines, integrations, and the messy failures that show up when anything can break. Currently completing an MSc in Computer Game Engineering at Newcastle University.",
+      "I'm a Unity and C++ game programmer with 2+ years of experience building mobile and VR games, including releases on Android, iOS, tvOS and WebGL. My work spans gameplay systems, multiplayer features, backend integration and custom editor tools. I hold an MSc in Computer Game Engineering (Distinction) from Newcastle University, and I'm looking for Unity or C++ gameplay roles.",
+    eligibility: "Able to work in the UK",
     photo: "assets/img/pp.jpg",
     email: "ayushnair.dev@gmail.com",
     linkedin: "https://www.linkedin.com/in/ayushnairdev",
@@ -45,12 +46,13 @@ window.PORTFOLIO = {
       id: "feed-mr-murph",
       title: "Feed Mr. Murph",
       category: "Shipped · Mobile",
-      stack: "Unity · C# · AR · iOS / Android / tvOS",
+      stack: "Unity · C# · AR · Browser / iOS / Android / tvOS",
       summary:
-        "Solo developer end-to-end. Built gameplay systems including object pooling, platform input for Android, iOS, and tvOS, and full shipping builds across those platforms.",
+        "Built for American Waste Control. Gameplay systems including object pooling, input for each platform, and shipping builds for browser, Android, iOS, and tvOS. Store credit: American Waste Control.",
       image: "assets/img/project/murphy.png",
       links: {
-        store: "https://play.google.com/store/apps/details?id=com.awc.feedmurphy",
+        browser: "https://ayushn.itch.io/feed-mr-murph",
+        store: "https://play.google.com/store/apps/details?id=com.awc.feedmurphy&pcampaignid=web_share",
         play: "https://apps.apple.com/us/app/feed-mr-murph-recycling/id1642460586",
       },
       featured: true,
@@ -81,17 +83,6 @@ window.PORTFOLIO = {
         video:
           "https://drive.google.com/file/d/17ogSWvfEusfkXqsnLarFsGJS7wodKNSx/view?usp=sharing",
       },
-      featured: true,
-    },
-    {
-      id: "hong-kong-metro",
-      title: "Hong Kong Metro",
-      category: "VR · Simulation",
-      stack: "Unity · C# · AI · NavMesh · Lighting",
-      summary:
-        "End-to-end VR metro simulation. Implemented train systems, player-reactive AI, NavMesh navigation, and scene lighting.",
-      image: "assets/img/project/metro.png",
-      links: {},
       featured: true,
     },
   ],
@@ -164,6 +155,7 @@ window.PORTFOLIO = {
       role: "Unity Game Developer",
       bullets: [
         "Shipped games for Android, iOS, tvOS, and WebGL.",
+        "Built Hong Kong Metro, a VR metro simulation: train systems, player-reactive AI, NavMesh navigation, and scene lighting.",
         "Built AI behaviors (NavMesh, waypoints), IAPs, daily rewards, and mobile notifications.",
         "Integrated Firebase / PlayFab auth and Photon PUN2 multiplayer features.",
         "Created custom Unity Editor tools and foundational gameplay architecture.",
@@ -179,7 +171,7 @@ window.PORTFOLIO = {
       degree: "MSc in Computer Game Engineering",
       result: "Distinction",
       location: "Newcastle upon Tyne, UK",
-      dates: "Sept 2025 – Sept 2026 (Expected)",
+      dates: "2025 – 2026",
       coursework: [
         "Advanced Programming for Games",
         "Advanced Graphics for Games",
@@ -192,7 +184,7 @@ window.PORTFOLIO = {
       degree: "BS (Hons) in Computer Science and Game Development",
       result: "8.2 CGPA",
       location: "Hyderabad, India",
-      dates: "June 2019 – June 2023",
+      dates: "2019 – 2023",
       coursework: [
         "C / C++",
         "Java",

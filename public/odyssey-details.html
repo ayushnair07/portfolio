@@ -114,7 +114,7 @@
       <section class="case-section">
         <h2>Device evaluation</h2>
         <p>
-          I evaluated the shipping loop on a Motorola Edge 50 Fusion and a Samsung Galaxy S25 Ultra, using development builds for FPS notes and a GPS override when desk-testing proximity. After FrameRateBootstrap raised Android’s default 30 FPS target, menus and the map ran well above 100 FPS. The AR photo session stayed near 29 FPS on both phones once ARCore tracking and plane meshing were active.
+          I evaluated the shipping loop on a Motorola Edge 50 Fusion and a Samsung Galaxy S25 Ultra, using development builds for FPS notes and a GPS override when desk-testing proximity. FrameRateBootstrap sets the target to the display refresh rate, so menus and the map ran well above 100 FPS. The AR photo session stayed near 30 FPS on both phones because the AR Session matches the camera frame rate. Unity is not capping that session at 30 FPS.
         </p>
         <table class="case-table">
           <thead>
@@ -181,9 +181,18 @@
       </section>
 
       <section class="case-section">
+        <h2>Limitations</h2>
+        <ul>
+          <li>Offline progress: a completed quest is cached on the phone, but the Firebase write is not retried. If the phone is offline, that completion is not reliably saved to the cloud.</li>
+          <li>Home distances: GPS starts when the Map tab is first opened. Until then, Home measures distances from a default point in central Newcastle.</li>
+          <li>GPS accuracy: quest unlocking uses the reported position only. It does not check the phone’s reported accuracy, so near tall buildings a quest can unlock early or stay locked.</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
         <h2>What I would tighten next</h2>
         <ul>
-          <li>Measure GPS drift under different sky conditions instead of relying on building-scale spot checks.</li>
+          <li>Read GPS accuracy and use it before unlocking AR, then measure that outdoors.</li>
           <li>Give slow Mapbox tile loads a clearer in-app state, so a blank map is not read as a crash.</li>
           <li>Replace the Mixamo stand-ins with licensed campus art, and finish Microsoft single sign-on if the university setup becomes available.</li>
         </ul>

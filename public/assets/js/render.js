@@ -30,13 +30,25 @@
 
   function renderProjectCard(project) {
     const hasImage = Boolean(project.image);
-    const link = primaryLink(project.links);
-    const code = project.links && project.links.code;
+    const links = project.links || {};
+    const platformLinks = [
+      links.browser ? { url: links.browser, label: "Browser" } : null,
+      links.store ? { url: links.store, label: "Google Play" } : null,
+      links.play ? { url: links.play, label: "App Store" } : null,
+    ].filter(Boolean);
+    const link = platformLinks.length ? null : primaryLink(project.links);
+    const code = links.code;
     const summary = project.summary && project.summary.trim();
 
-    const video = project.links && project.links.video;
-    const videoMultiplayer = project.links && project.links.videoMultiplayer;
+    const video = links.video;
+    const videoMultiplayer = links.videoMultiplayer;
     const actions = [];
+    platformLinks.forEach((item, index) => {
+      const kind = index === 0 ? "btn-primary" : "btn-ghost";
+      actions.push(
+        `<a class="btn ${kind} btn-sm" href="${escapeHtml(item.url)}"${linkAttrs(item.url)}>${escapeHtml(item.label)}</a>`
+      );
+    });
     if (link) {
       actions.push(
         `<a class="btn btn-primary btn-sm" href="${escapeHtml(link.url)}"${linkAttrs(link.url)}>${escapeHtml(link.label)}</a>`
@@ -178,6 +190,7 @@
     setText("hero-name", p.name);
     setText("hero-role", p.role);
     setText("hero-bio", p.bio);
+    setText("hero-eligibility", p.eligibility || "");
 
     const photo = document.getElementById("hero-photo");
     if (photo) {

@@ -219,7 +219,15 @@ p {
   color: var(--text-muted);
   font-size: 1.05rem;
   max-width: 36rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero-eligibility {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  max-width: 36rem;
+  margin: 0 0 1.75rem;
 }
 
 .hero-actions {
@@ -878,7 +886,8 @@ p {
     gap: 1.5rem;
   }
 
-  .hero-bio {
+  .hero-bio,
+  .hero-eligibility {
     margin-inline: auto;
     font-size: 1rem;
   }

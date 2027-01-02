@@ -28,7 +28,7 @@
       <p class="case-kicker">MSc Computer Game Engineering · Newcastle University</p>
       <h1>CSC8507_08 — Group Project</h1>
       <p class="case-lead">
-        A group C++ platformer on Newcastle’s GameTech framework. The team shipped pull, push, lock-on, local and multiplayer levels, and keyboard plus PS5 play. I owned the ImGui UI, the multiplayer match loop, level progress saves, two levels, and the Jenkins build pipeline.
+        A group C++ platformer on Newcastle’s GameTech framework. The team shipped pull, push, lock-on, local and multiplayer levels, and keyboard and DualSense controller support. I owned the ImGui UI, the multiplayer match loop, level progress saves, two levels, and the Jenkins build pipeline.
       </p>
       <div class="case-meta">
         <span>Role: UI, multiplayer, progress, CI</span>
@@ -130,12 +130,12 @@
       </section>
 
       <section class="case-section">
-        <h2>Jenkins and PS5</h2>
+        <h2>Build pipeline and PS5</h2>
         <p>
-          I added a Jenkins pipeline that checks out the repo, configures CMake with Visual Studio 2022, and builds a Windows Release. Success and failure steps send mail with the job result. The wider team notification did not land, because the free mail path was blocked. A second Jenkinsfile covers the same Windows build plus a Prospero PS5 configure and build.
+          I added a Jenkins pipeline that checks out the repo, configures CMake with Visual Studio 2022, and builds a Windows Release. Success and failure steps send mail with the job result. The wider team notification did not land, because the free mail path was blocked. A second Jenkinsfile covers the same Windows build plus a PS5 configure and build.
         </p>
         <p>
-          I also worked on porting the game to PS5. We got a build running on the kit, and that build did not match the PC version.
+          I also worked on porting the game to PS5. We got a build running on the kit.
         </p>
       </section>
 
